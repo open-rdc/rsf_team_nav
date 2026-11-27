@@ -6,7 +6,7 @@ from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
-from launch.conditions import IfCondition, LaunchConfigurationEquals
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import ComposableNodeContainer, Node
@@ -45,58 +45,28 @@ def generate_launch_description():
         'grass_mask', default_value='',
         description='Mask yaml of lawn that the robot must not enter (global and local GrassFilter). '
                     'Skipped when the file does not exist')
-    localization_arg = DeclareLaunchArgument(
-        'localization', default_value='3d', choices=['static', '3d'],
-        description='static: fixed map->rsf_odom from map_to_odom_x/y/yaw; '
-                    '3d: rsf_3d_localization publishes map->rsf_odom from the point cloud map')
     pointcloud_map_arg = DeclareLaunchArgument('pointcloud_map', default_value='')
     georef_file_arg = DeclareLaunchArgument('georef_file', default_value='')
-    map_to_odom_x_arg = DeclareLaunchArgument('map_to_odom_x', default_value='0.0')
-    map_to_odom_y_arg = DeclareLaunchArgument('map_to_odom_y', default_value='0.0')
-    map_to_odom_yaw_arg = DeclareLaunchArgument('map_to_odom_yaw', default_value='0.0')
 
     map_yaml = LaunchConfiguration('map')
     use_sim_time = LaunchConfiguration('use_sim_time')
     autostart = LaunchConfiguration('autostart')
     use_rviz = LaunchConfiguration('use_rviz')
     use_composition = LaunchConfiguration('use_composition')
-    map_to_odom_x = LaunchConfiguration('map_to_odom_x')
-    map_to_odom_y = LaunchConfiguration('map_to_odom_y')
-    map_to_odom_yaw = LaunchConfiguration('map_to_odom_yaw')
-    localization = LaunchConfiguration('localization')
-
-    map_to_odom_node = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='map_to_odom_broadcaster',
-        arguments=[
-            '--x', map_to_odom_x,
-            '--y', map_to_odom_y,
-            '--z', '0',
-            '--roll', '0',
-            '--pitch', '0',
-            '--yaw', map_to_odom_yaw,
-            '--frame-id', 'map',
-            '--child-frame-id', 'rsf_odom',
-        ],
-        output='screen',
-        condition=LaunchConfigurationEquals('localization', 'static'),
-    )
-
-    odom_to_footprint_node = Node(
+    wheel_gyro_odom_node = Node(
         package='rsf_bringup',
-        executable='tf_odom_to_footprint',
-        name='tf_odom_to_footprint',
+        executable='wheel_gyro_odom',
+        name='wheel_gyro_odom',
         output='screen',
-        parameters=[{'use_sim_time': use_sim_time, 'input_topic': '/rsf/lio_lidar_rate_odom'}],
+        parameters=[{'use_sim_time': use_sim_time}],
+        remappings=[('odom', '/odom')],
     )
 
     def localization_3d_nodes(context):
         params = {
             'use_sim_time': use_sim_time.perform(context) == 'true',
             'map_path': LaunchConfiguration('pointcloud_map').perform(context),
-            'odom_frame': 'rsf_odom',
-            'publish_tf': localization.perform(context) == '3d',
+            'odom_frame': 'odom',
         }
         gnss_params, gnss_topic = gnss_settings(LaunchConfiguration('georef_file').perform(context))
         params.update(gnss_params)
@@ -294,7 +264,7 @@ def generate_launch_description():
         source_file=os.path.join(navigation_executor_dir, 'config', 'nav2_params.yaml'),
         param_rewrites={
             'use_sim_time': use_sim_time,
-            'odom_topic': '/rsf/rsf_odom',
+            'odom_topic': '/odom',
         },
         convert_types=True,
     )
@@ -342,14 +312,9 @@ def generate_launch_description():
     launch_description.add_action(use_composition_arg)
     launch_description.add_action(keepout_mask_arg)
     launch_description.add_action(grass_mask_arg)
-    launch_description.add_action(localization_arg)
     launch_description.add_action(pointcloud_map_arg)
     launch_description.add_action(georef_file_arg)
-    launch_description.add_action(map_to_odom_x_arg)
-    launch_description.add_action(map_to_odom_y_arg)
-    launch_description.add_action(map_to_odom_yaw_arg)
-    launch_description.add_action(map_to_odom_node)
-    launch_description.add_action(odom_to_footprint_node)
+    launch_description.add_action(wheel_gyro_odom_node)
     launch_description.add_action(OpaqueFunction(function=localization_3d_nodes))
     launch_description.add_action(perception_container)
     launch_description.add_action(map_server_node)

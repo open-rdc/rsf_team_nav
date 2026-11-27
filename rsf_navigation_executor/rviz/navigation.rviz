@@ -347,7 +347,7 @@ Visualization Manager:
       Filter size: 10
       History Policy: Keep Last
       Reliability Policy: Best Effort
-      Value: /rsf/rsf_odom
+      Value: /odom
     Value: false
   - Class: rviz_default_plugins/MarkerArray
     Enabled: true
