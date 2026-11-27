@@ -64,7 +64,7 @@ controller_server:
       wz_max: 1.9
       ax_max: 1.0
       ax_min: -1.5
-      az_max: 3.2
+      az_max: 1.0
       iteration_count: 1
       prune_distance: 3.0
       transform_tolerance: 0.1
