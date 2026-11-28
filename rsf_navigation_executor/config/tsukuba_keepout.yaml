@@ -3,7 +3,7 @@ mode: raw
 resolution: 0.2
 origin:
 - -27.3944
-- -65.1799
+- -70.9799
 - 0.0
 negate: 0
 occupied_thresh: 0.65
