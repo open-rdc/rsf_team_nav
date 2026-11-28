@@ -20,6 +20,7 @@ profiles:
         FollowPath.PathAlignCritic.max_path_occupancy_ratio: 1.0
       /queue_guard:
         enabled: true
+        half_width: 0.8 # 既定 1.5. 経路の横 1.1m 以上に立つ人を待機列とみなして止まるのを防ぐ
         min_object_size: 0.48 # 歩道のコーン列 (costmap で約 0.45m) を前の列とみなさない
         tall_span: 0.78 # 上の点の高さの幅が 0.78m 以上の塊は小さくても数える (脚 2 本に分かれて見える人. コーンは 0.7m)
       /yield_guard:
@@ -46,6 +47,7 @@ profiles:
         FollowPath.PathAngleCritic.cost_weight: 4.0 # 既定 2. 経路と違う向きに機首を振るのを抑える
       /queue_guard:
         enabled: true
+        half_width: 0.8 # 既定 1.5. 経路の横 1.1m 以上に立つ人を待機列とみなして止まるのを防ぐ
         min_object_size: 0.48 # 歩道のコーン列 (costmap で約 0.45m) を前の列とみなさない
         tall_span: 0.78 # 上の点の高さの幅が 0.78m 以上の塊は小さくても数える (脚 2 本に分かれて見える人. コーンは 0.7m)
       /yield_guard:
@@ -86,6 +88,7 @@ profiles:
         FollowPath.vx_min: 0.0
       /queue_guard:
         enabled: true
+        half_width: 0.8 # 既定 1.5. 経路の横 1.1m 以上に立つ人を待機列とみなして止まるのを防ぐ
         min_object_size: 0.48 # 歩道のコーン列 (costmap で約 0.45m) を前の列とみなさない
         tall_span: 0.78 # 上の点の高さの幅が 0.78m 以上の塊は小さくても数える (脚 2 本に分かれて見える人. コーンは 0.7m)
       /yield_guard:
@@ -129,6 +132,7 @@ profiles:
         FollowPath.vx_min: 0.0 # 追従待機中に後退しない
       /queue_guard:
         enabled: true
+        half_width: 0.8 # 既定 1.5. 経路の横 1.1m 以上に立つ人を待機列とみなして止まるのを防ぐ
         min_object_size: 0.48 # 歩道のコーン列 (costmap で約 0.45m) を前の列とみなさない
         tall_span: 0.78 # 上の点の高さの幅が 0.78m 以上の塊は小さくても数える (脚 2 本に分かれて見える人. コーンは 0.7m)
       /yield_guard:
