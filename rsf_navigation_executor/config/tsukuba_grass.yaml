@@ -2,6 +2,7 @@
 # 点群地図の地面反射強度 (芝生は強い) から scripts/make_grass_mask.py で生成. 経路の ±1.1m は通路として常に空ける. 芝生の手前 0.6m は芝生に近いほど高い値 (最大 50)
 # global 用: WP9-19 (following_center) の通路だけ芝生から 2.0m まで勾配を足した tsukuba_grass_center.pgm を使う (scripts/add_center_ramp.py で生成).
 # keepout は inflation の後にかかるので inflation_radius を広げても芝生の縁から勾配が付かず, global path が入口の位置しだいで縁 (壁際) に沿うため.
+# WP10-11 だけ谷を山側 (進行方向の右) へ 0.3m ずらす (傾斜で谷側へ流される分を見込む). cd rsf_navigation_executor && python3 scripts/add_center_ramp.py config/tsukuba_grass.pgm ../rsf_waypoint_manager/waypoints/tsukuba_wp.yaml config/tsukuba_grass_center.pgm --shift 0.3
 # local (tsukuba_grass_soft.yaml) は元の tsukuba_grass.pgm のまま
 image: tsukuba_grass_center.pgm
 mode: raw

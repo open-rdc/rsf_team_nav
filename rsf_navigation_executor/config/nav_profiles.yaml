@@ -36,6 +36,7 @@ profiles:
       /local_costmap/local_costmap:
         inflation_layer.inflation_radius: 0.5 # 既定 1.0. 傾斜を誤って障害物とみなしたセルの周りに広がるコストを狭める
         inflation_layer.cost_scaling_factor: 6.0 # 既定 3.0. narrow と同じ. 縁から離れるとすぐコストが落ちる
+        footprint_padding: 0.0 # 既定 0.15. 芝生の縁の物体と柱の隙間 (約 1.4m) で止まりかけるのを防ぐ
       /controller_server:
         progress_checker.movement_time_allowance: 180.0
         failure_tolerance: 5.0
@@ -115,6 +116,8 @@ profiles:
         enabled: true
       /global_costmap/global_costmap:
         footprint_padding: 0.22
+      /local_costmap/local_costmap:
+        footprint_padding: 0.0 # 既定 0.15. 門の空き (約 0.9m) へ斜めに入ると全軌道が衝突扱いになり, 門の手前で止まる
   road_edge_keep_following:
     parameters:
       /planner_server:
