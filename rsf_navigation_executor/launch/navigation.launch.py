@@ -298,6 +298,8 @@ def generate_launch_description():
         arguments=[
             '-d',
             os.path.join(navigation_executor_dir, 'rviz', 'navigation.rviz'),
+            '-stylesheet',
+            os.path.join(navigation_executor_dir, 'rviz', 'dark.qss'),
         ],
         parameters=[{'use_sim_time': use_sim_time}],
         condition=IfCondition(use_rviz),

@@ -83,7 +83,8 @@ def launch_setup(context):
         Node(
             package='rviz2',
             executable='rviz2',
-            arguments=['-d', f.name],
+            arguments=['-d', f.name, '-stylesheet',
+                       os.path.join(navigation_executor_dir, 'rviz', 'dark.qss')],
             parameters=[sim_time],
             output='screen',
         ),
