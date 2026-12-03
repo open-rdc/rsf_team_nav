@@ -117,7 +117,7 @@ profiles:
       /global_costmap/global_costmap:
         footprint_padding: 0.22
       /local_costmap/local_costmap:
-        footprint_padding: 0.0 # 既定 0.15. 門の空き (約 0.9m) へ斜めに入ると全軌道が衝突扱いになり, 門の手前で止まる
+        footprint_padding: 0.08 # 既定 0.15. 門の空き (約 0.9m) へ斜めに入ると全軌道が衝突扱いになり, 門の手前で止まる. 0.0 だと対向ロボットの脇を 0.05m まで寄って抜ける
   road_edge_keep_following:
     parameters:
       /planner_server:
@@ -148,5 +148,8 @@ profiles:
         half_width: 0.5 # 列は waypoint の線上に並ぶ. 歩道のコーン列 (経路の横 0.7m 以上) を拾わない
         min_object_size: 0.48 # コーン (直径 0.36m, costmap で約 0.45m) を待機列のロボットとみなして止まらない
         tall_span: 0.78 # 上の点の高さの幅が 0.78m 以上の塊は小さくても数える: 脚 2 本に分かれて見える人を見落とさない. 坂でも効くよう足元からの高さでなく幅で見る (コーンは 0.7m, 0.2m 上り坂の人は 0.8m)
+        static_margin: 0.2 # 既定 0.5. 停止線は植え込み等に近く, 0.5 だと停止線に並ぶ人やロボットまで固定物とみなして列を見落とす
       /yield_guard:
         follow_enabled: false
+      /controller_server:
+        progress_checker.movement_time_allowance: 180.0 # 列で待つのは意図した停止. 既定 10 秒だと失敗扱いになり BT の待機 15 秒が入る
