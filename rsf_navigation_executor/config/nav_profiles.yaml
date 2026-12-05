@@ -152,4 +152,4 @@ profiles:
       /yield_guard:
         follow_enabled: false
       /controller_server:
-        progress_checker.movement_time_allowance: 180.0 # 列で待つのは意図した停止. 既定 10 秒だと失敗扱いになり BT の待機 15 秒が入る
+        progress_checker.movement_time_allowance: 180.0 # 列で待つのは意図した停止. 既定 10 秒だと失敗扱いになり BT の待機 5 秒が入る

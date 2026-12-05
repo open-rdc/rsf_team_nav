@@ -77,6 +77,8 @@ private:
     const double offset = seconds(received) - seconds(stamp);
     // RSF の時計が飛んだ (受信間隔とスタンプ間隔が合わない) ときは, その 1 個を渡さない
     const double step = has_last_ ? (seconds(received) - last_received_) - (seconds(stamp) - last_stamp_) : 0.0;
+    // 接続直後の 1 個目は RSF 側に溜まっていた古いデータで, スタンプが約 1 秒古い. 比べる相手が無いので渡さない
+    const bool first = !has_last_;
     has_last_ = true;
     last_received_ = seconds(received);
     last_stamp_ = seconds(stamp);
@@ -88,6 +90,9 @@ private:
       reason = "RSF stamp is too far from the PC clock";
     } else if (std::fabs(step) > max_step_) {
       reason = "RSF stamp or PC clock jumped";
+    }
+    if (first) {
+      return;
     }
     if (reason) {
       RCLCPP_WARN_THROTTLE(
