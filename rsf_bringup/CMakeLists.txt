@@ -9,6 +9,11 @@ ament_auto_add_executable(wheel_gyro_odom
 )
 target_compile_features(wheel_gyro_odom PUBLIC cxx_std_17)
 
+ament_auto_add_executable(rsf_time_source
+  src/rsf_time_source.cpp
+)
+target_compile_features(rsf_time_source PUBLIC cxx_std_17)
+
 ament_auto_package(INSTALL_TO_SHARE
   launch
   config

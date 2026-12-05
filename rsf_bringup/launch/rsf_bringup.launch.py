@@ -76,7 +76,16 @@ def generate_launch_description():
         ],
         condition=UnlessCondition(sim),
     )
+    # RSF (GNSS 時刻) を chrony へ渡し, PC の時計を RSF に合わせる
+    rsf_time_source_node = Node(
+        package='rsf_bringup',
+        executable='rsf_time_source',
+        name='rsf_time_source',
+        output='screen',
+        condition=UnlessCondition(sim),
+    )
     launch_description.add_action(icart_launch)
     launch_description.add_action(hokuyo_rsf_node)
+    launch_description.add_action(rsf_time_source_node)
 
     return launch_description
